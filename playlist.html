@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Playlist — Lo-fi after school</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="playlist-page.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Lo-fi after school, trang chủ">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-school preview-icon" aria-hidden="true"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg>
+      <span class="brand-name">Lo-fi after school</span>
+    </a>
+    <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-link" href="index.html#home">home</a>
+      <a class="nav-link active" href="playlist.html" aria-current="page">lofi</a>
+      <a class="nav-link" href="music.html">music</a>
+      <a class="nav-link" href="index.html#newsletter">art</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện"><span class="theme-icon">☾</span></button>
+    <button class="rain-toggle" type="button" aria-label="Bật chế độ mưa" aria-pressed="false" title="Rain mode">☔</button>
+  </header>
+
+  <main class="playlist-page">
+    <div class="clock" aria-label="Giờ và ngày tại Việt Nam">
+      <time id="clock-time">--:--:--</time>
+      <time id="clock-date">Đang tải ngày…</time>
+    </div>
+
+    <section id="playlist-library" class="playlist-library" aria-labelledby="library-heading">
+      <span class="playlist-kicker">LOFI LIBRARY</span>
+      <h1 id="library-heading">Playlist</h1>
+      <div id="library-player" class="library-player" hidden>
+        <span id="library-track-title">Đang phát</span>
+        <button id="library-playback" type="button" aria-label="Tạm dừng nhạc">❚❚</button>
+      </div>
+      <div id="playlist-grid" class="playlist-grid"></div>
+    </section>
+
+    <section id="playlist-detail" class="playlist-detail" aria-labelledby="now-playing-heading" hidden>
+      <button id="back-to-library" class="back-to-library" type="button">← Tất cả playlist</button>
+      <h1 id="now-playing-heading">Now playing</h1>
+      <div class="current-track-card">
+        <img id="current-cover" class="current-cover" alt="Ảnh bìa bài đang phát">
+        <div class="current-track-info">
+          <span class="track-status"><span></span> NOW PLAYING</span>
+          <h2 id="current-title">Đang tải playlist…</h2>
+          <p id="current-artist"></p>
+          <canvas id="playlist-waveform" aria-label="Sóng âm thanh"></canvas>
+          <div class="current-controls">
+            <span id="current-time">0:00</span>
+            <div class="transport-controls">
+              <button id="previous-track" type="button" aria-label="Bài trước">⏮</button>
+              <button id="toggle-playback" type="button" aria-label="Phát nhạc">▶</button>
+              <button id="next-track" type="button" aria-label="Bài tiếp theo">⏭</button>
+            </div>
+            <span id="current-duration">--:--</span>
+          </div>
+        </div>
+      </div>
+      <audio id="playlist-audio" preload="metadata"></audio>
+
+      <section class="track-list-section" aria-labelledby="track-list-heading">
+        <div class="track-list-heading">
+          <div>
+            <span class="playlist-kicker">THE COLLECTION</span>
+            <h2 id="track-list-heading">All tracks</h2>
+          </div>
+          <span id="track-count" class="track-count"></span>
+        </div>
+        <div class="track-list-columns" aria-hidden="true"><span>#</span><span>TITLE</span><span>TIME</span></div>
+        <div id="track-list" class="track-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="playlist-data.js"></script>
+  <script src="playlist-page.js"></script>
+  <script src="rain.js"></script>
+</body>
+</html>

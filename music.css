@@ -1,0 +1,70 @@
+.music-player {
+  width: min(520px, 100%);
+  justify-self: stretch;
+  padding: 18px 22px;
+  text-align: center;
+}
+
+.song-cover {
+  display: block;
+  width: min(220px, 70%);
+  aspect-ratio: 1;
+  margin: 0 auto 20px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgb(37 43 39 / 16%);
+}
+
+#waveform {
+  display: block;
+  width: 100%;
+  height: 110px;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+#music-time {
+  display: block;
+  margin-top: 9px;
+  color: #737972;
+  font: 14px sans-serif;
+}
+
+#play-button,
+#previous-button,
+#next-button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+
+#play-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #a5c0a1;
+  color: #202720;
+  font-size: 16px;
+}
+
+#previous-button,
+#next-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  color: #476c52;
+  font-size: 15px;
+}
+
+#previous-button:hover,
+#next-button:hover {
+  background: #e9ece4;
+}

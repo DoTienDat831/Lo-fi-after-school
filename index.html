@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="After school Show">
+  <title>Lo-fi after school</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <script>
+    if (sessionStorage.getItem('lofi-returning-home') === 'true') {
+      document.documentElement.classList.add('slide-back');
+      sessionStorage.removeItem('lofi-returning-home');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-school preview-icon"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg>
+      <span class="brand-name"> Lo-fi after school </span>
+    </a>
+    <button class="menu-toggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-link active" href="#home">home</a>
+      <a class="nav-link" href="playlist.html">lofi</a>
+      <a class="nav-link" href="music.html">music</a>
+      <a class="nav-link" href="#newsletter">art</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Chuyển giao diện sáng tối" title="Chuyển giao diện">
+      <span class="theme-icon">☾</span>
+    </button>
+    <button class="rain-toggle" type="button" aria-label="Bật chế độ mưa" aria-pressed="false" title="Rain mode">☔</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="clock" aria-label="Giờ và ngày tại Việt Nam">
+          <time id="clock-time">--:--:--</time>
+          <time id="clock-date" style="font-size: 20px;">Đang tải ngày…</time>
+        </div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> The After School Show</span>
+        <h1>Now playing:<br><em id="current-track"></em></h1>
+        <p>After school activities</p>
+      </div>
+
+
+    <section class="music-player" id="about">
+      <img id="song-cover" class="song-cover" alt="Ảnh bìa bài hát đang phát">
+      <canvas id="waveform" aria-label="Sóng âm thanh"></canvas>
+
+      <div class="music-controls">
+        <button id="previous-button" type="button" aria-label="Bài trước" title="Bài trước">⏮</button>
+        <button id="play-button" type="button" aria-label="Phát nhạc">▶</button>
+        <button id="next-button" type="button" aria-label="Bài tiếp theo" title="Bài tiếp theo">⏭</button>
+      </div>
+      <span id="music-time" aria-live="off">0:00 / --:--</span>
+
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <script src="playlist-data.js"></script>
+    <script src="music.js"></script>
+    </section>
+
+
+    <section class="author-section wrap" aria-label="Thông tin tác giả">
+    </section>
+
+   <section class="newsletter" id="newsletter">
+      <div class="newsletter-inner">
+        <span class="eyebrow">after school blog</span>
+
+        <h2>
+          After school,<br>
+          <em>everyone appears lost.</em>
+        </h2>
+
+        <p>
+        </p>
+
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+
+        <span class="brand-name">
+          Lofi after school
+        </span>
+      </a>
+
+      <span class="copyright">
+        after school activities
+      </span>
+
+      <div class="social-links">
+          <span>X</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="rain.js"></script>
+</body>
+</html>
