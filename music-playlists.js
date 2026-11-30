@@ -20,7 +20,7 @@ window.musicPlaylist = [
     cover: 'music-cover/Apoca.jpg',
   },
   {
-    title: "'aiivawn - can't take my eyes off you.mp3'",
+    title: "'aiivawn - can't take my eyes off you'",
     src: "music/aiivawn - can't take my eyes off you.mp3",
     cover: 'music-cover/Canttake.jpg',
   },

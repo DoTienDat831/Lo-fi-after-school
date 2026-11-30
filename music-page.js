@@ -12,6 +12,8 @@ const currentArtist = document.querySelector('#music-current-artist');
 const currentTime = document.querySelector('#music-current-time');
 const currentDuration = document.querySelector('#music-current-duration');
 const detailToggle = document.querySelector('#music-detail-toggle');
+const waveform = document.querySelector('#music-waveform');
+const waveformContext = waveform.getContext('2d');
 const trackList = document.querySelector('#music-track-list');
 const trackCount = document.querySelector('#music-track-count');
 
@@ -44,6 +46,87 @@ let currentMusicIndex = musicTracks.findIndex((track) => track.src === currentMu
 let pendingRestoreTime = currentMusicTrack && currentMusicTrack.src === storedPlayback?.src
   ? storedPlayback.time
   : null;
+let audioContext;
+let analyser;
+let audioSource;
+let frequencyData;
+let waveformFrame = null;
+let lastWaveformFrame = 0;
+let waveformWidth = 0;
+let waveformHeight = 0;
+let waveformScale = 0;
+
+function setupAnalyser() {
+  if (audioContext) return;
+  audioContext = new AudioContext();
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 256;
+  frequencyData = new Uint8Array(analyser.frequencyBinCount);
+  audioSource = audioContext.createMediaElementSource(musicAudio);
+  audioSource.connect(analyser);
+  analyser.connect(audioContext.destination);
+}
+
+function drawWaveform(timestamp) {
+  if (timestamp - lastWaveformFrame < 33) {
+    waveformFrame = requestAnimationFrame(drawWaveform);
+    return;
+  }
+  lastWaveformFrame = timestamp;
+  const width = waveform.clientWidth;
+  const height = waveform.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  if (!width || !height) {
+    waveformFrame = requestAnimationFrame(drawWaveform);
+    return;
+  }
+  if (width !== waveformWidth || height !== waveformHeight || scale !== waveformScale) {
+    waveformWidth = width;
+    waveformHeight = height;
+    waveformScale = scale;
+    waveform.width = width * scale;
+    waveform.height = height * scale;
+    waveformContext.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+  waveformContext.clearRect(0, 0, width, height);
+  analyser.getByteFrequencyData(frequencyData);
+  const barsPerSide = 24;
+  const totalBars = barsPerSide * 2 + 1;
+  const gap = 3;
+  const barWidth = (width - gap * (totalBars - 1)) / totalBars;
+
+  for (let distance = 0; distance <= barsPerSide; distance += 1) {
+    const frequencyIndex = Math.min(
+      frequencyData.length - 1,
+      Math.floor((distance / barsPerSide) * (frequencyData.length - 1)),
+    );
+    const barHeight = Math.max(3, (frequencyData[frequencyIndex] / 255) * height * 0.88);
+    const positions = distance === 0
+      ? [barsPerSide]
+      : [barsPerSide - distance, barsPerSide + distance];
+    positions.forEach((position) => {
+      const x = position * (barWidth + gap);
+      const y = (height - barHeight) / 2;
+      waveformContext.fillStyle = '#a5c0a1';
+      waveformContext.beginPath();
+      waveformContext.roundRect(x, y, barWidth, barHeight, barWidth / 2);
+      waveformContext.fill();
+    });
+  }
+  waveformFrame = requestAnimationFrame(drawWaveform);
+}
+
+function startWaveform() {
+  if (waveformFrame === null && !detail.hidden && !musicAudio.paused) {
+    lastWaveformFrame = 0;
+    waveformFrame = requestAnimationFrame(drawWaveform);
+  }
+}
+
+function stopWaveform() {
+  cancelAnimationFrame(waveformFrame);
+  waveformFrame = null;
+}
 
 function transitionMusicView(update) {
   if (document.startViewTransition) document.startViewTransition(update);
@@ -104,15 +187,19 @@ function saveMusicPlayback() {
 
 async function playMusic() {
   if (!currentMusicTrack) return;
+  setupAnalyser();
+  await audioContext.resume();
   await musicAudio.play();
   musicPlayIntent = true;
   updateMusicPlayer();
   saveMusicPlayback();
+  startWaveform();
 }
 
 function pauseMusic() {
   musicPlayIntent = false;
   musicAudio.pause();
+  stopWaveform();
   updateMusicPlayer();
   saveMusicPlayback();
 }
@@ -277,6 +364,7 @@ document.querySelector('#music-previous-track').addEventListener('click', () => 
 document.querySelector('#music-next-track').addEventListener('click', () => selectMusicTrack(currentMusicIndex + 1));
 backButton.addEventListener('click', () => {
   transitionMusicView(() => {
+    stopWaveform();
     detail.hidden = true;
     library.hidden = false;
   });
