@@ -6,6 +6,7 @@ const previousButton = document.querySelector("#previous-button");
 const nextButton = document.querySelector("#next-button");
 const timeLabel = document.querySelector("#music-time");
 const currentTrackLabel = document.querySelector("#current-track");
+const currentArtistLabel = document.querySelector("#current-artist");
 const songCover = document.querySelector("#song-cover");
 
 const playlist = window.getMusicPlaylist();
@@ -53,8 +54,13 @@ if (savedPlayback?.src) {
 
 function updateTrackDisplay() {
   const track = playlist[currentTrack];
+  const separator = track.title.indexOf(' - ');
+  const trackArtist = separator < 0 ? '' : track.title.slice(0, separator);
+  const trackName = separator < 0 ? track.title : track.title.slice(separator + 3);
   audio.src = track.src;
-  currentTrackLabel.textContent = track.title;
+  currentTrackLabel.textContent = trackName;
+  currentArtistLabel.textContent = trackArtist;
+  currentArtistLabel.hidden = !trackArtist;
   songCover.src = track.cover;
   songCover.alt = `Ảnh bìa: ${track.title}`;
 }

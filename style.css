@@ -228,7 +228,14 @@ button,input {
 .hero h1 {
   font:500 clamp(38px,4.2vw,54px)/1.19 var(--serif);
   letter-spacing:-1.4px;
-  margin:23px 0 17px
+  margin:23px 0 6px
+}
+.hero-copy > p.hero-track-artist {
+  margin:0 0 13px;
+  color:#737972;
+  font-size:18px;
+  letter-spacing:.15px;
+  line-height:1.5
 }
 .hero h1 em,.section-heading h2 em,.about-copy h2 em,.newsletter h2 em {
   font-weight:500;

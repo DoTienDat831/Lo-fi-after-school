@@ -24,6 +24,11 @@ window.musicPlaylist = [
     src: "music/aiivawn - can't take my eyes off you.mp3",
     cover: 'music-cover/Canttake.jpg',
   },
+  {
+    title: "Cigarettes After Sex - Sweet",
+    src: "music/Sweet - Cigarettes After Sex.mp3",
+    cover: 'music-cover/sweet.jpg',
+  },
 ];
 
 window.musicCollections = [
@@ -38,6 +43,7 @@ window.musicCollections = [
       'music/Radiohead - Creep (Acoustic).mp3',
       'music/Apocalypse - Cigarettes After Sex.mp3',
       "music/aiivawn - can't take my eyes off you.mp3",
+      "music/Sweet - Cigarettes After Sex.mp3",
     ],
   },
 ];
