@@ -29,6 +29,16 @@ window.musicPlaylist = [
     src: "music/Sweet - Cigarettes After Sex.mp3",
     cover: 'music-cover/sweet.jpg',
   },
+  {
+    title: "Radiohead - Creep",
+    src: "music/Radiohead - Creep.mp3",
+    cover: 'music-cover/CreepOrg.jpg',
+  },
+  {
+    title: "Enrique Iglesias - Why Not Me",
+    src: "music/Enrique Iglesias - Why Not Me.mp3",
+    cover: 'music-cover/WNM.jpg',
+  },
 ];
 
 window.musicCollections = [
@@ -44,6 +54,19 @@ window.musicCollections = [
       'music/Apocalypse - Cigarettes After Sex.mp3',
       "music/aiivawn - can't take my eyes off you.mp3",
       "music/Sweet - Cigarettes After Sex.mp3",
+    ],
+  },
+    {
+    id: 'feelings',
+    title: 'Some Feelings',
+    description: 'Emotional songs',
+    cover: 'music-cover/Apoca.jpg',
+    tracks: [
+      'music/Men I Trust - Show Me How.mp3',
+      'music/Apocalypse - Cigarettes After Sex.mp3',
+      "music/Sweet - Cigarettes After Sex.mp3",
+      "music/Radiohead - Creep.mp3",
+      "music/Enrique Iglesias - Why Not Me.mp3",
     ],
   },
 ];
