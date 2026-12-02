@@ -21,6 +21,8 @@ function resizeRain(layer) {
   canvas.width = Math.round(width * scale);
   canvas.height = Math.round(height * scale);
   context.setTransform(scale, 0, 0, scale, 0, 0);
+  layer.width = width;
+  layer.height = height;
 
   const count = Math.max(35, Math.min(180, Math.round((width * height) / 8500)));
   layer.drops = Array.from({ length: count }, () => ({
@@ -35,10 +37,19 @@ function resizeRain(layer) {
 
 function drawRain() {
   rainCanvases.forEach((layer) => {
-    const width = window.innerWidth;
-    const height = layer.target.clientHeight;
+    const { width, height } = layer;
     const context = layer.context;
-    context.clearRect(0, 0, width, height);
+    // Clear in device pixels so no old rain strokes are left behind.
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, layer.canvas.width, layer.canvas.height);
+    context.setTransform(
+      layer.canvas.width / width,
+      0,
+      0,
+      layer.canvas.height / height,
+      0,
+      0,
+    );
     context.lineWidth = 1.6;
     const rainColor = document.body.classList.contains('dark')
       ? '190, 222, 239'
